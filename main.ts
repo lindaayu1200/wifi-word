@@ -1,5 +1,4 @@
-const fs = require('node:fs');
+import { readFileSync } from "node:fs";
 
-const word = fs.readFileSync('wifi-word.md', 'utf8').split(/\r?\n/)[0];
-process.stdout.write(`Wi-Fi name: ${word}\n`);
-process.exit(0);
+const firstLine = readFileSync("wifi-word.md", "utf8").split(/\r?\n/)[0];
+console.log(`Wi-Fi name: ${firstLine}`);
